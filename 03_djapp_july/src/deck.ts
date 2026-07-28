@@ -36,6 +36,10 @@ export interface DeckState {
   eqMid: number; // dB, -12..12
   eqHigh: number; // dB, -12..12
   filterCutoff: number; // -1 (LPF down to 100Hz) .. 0 (bypass) .. 1 (HPF up to 10kHz)
+  cueNorm: number | null; // normalized cue point position, null = not set
+  loopIn: number | null; // normalized loop start, null = not set
+  loopOut: number | null; // normalized loop end, null = not set
+  loopActive: boolean; // whether the loop is currently engaged
 }
 
 export function initialDeckState(id: string): DeckState {
@@ -51,6 +55,10 @@ export function initialDeckState(id: string): DeckState {
     eqMid: 0,
     eqHigh: 0,
     filterCutoff: 0,
+    cueNorm: null,
+    loopIn: null,
+    loopOut: null,
+    loopActive: false,
   };
 }
 
@@ -125,7 +133,17 @@ export function buildDeckSignal(s: DeckState): DeckSignal | null {
   const seekTrig = el.const({ key: `${s.id}_seek`, value: s.seekGen });
   const base = el.const({ key: `${s.id}_base`, value: s.baseNorm });
 
-  const position = el.add(base, el.accum(inc, seekTrig));
+  let position: NodeRepr_t = el.add(base, el.accum(inc, seekTrig));
+
+  // When loop is active, wrap position into [loopIn, loopOut) using floored modulo:
+  // pos = loopIn + (pos - loopIn) - len * floor((pos - loopIn) / len)
+  if (s.loopActive && s.loopIn != null && s.loopOut != null) {
+    const loopInNode = el.const({ key: `${s.id}_loopIn`, value: s.loopIn });
+    const loopLen = el.const({ key: `${s.id}_loopLen`, value: s.loopOut - s.loopIn });
+    const offset = el.sub(position, loopInNode);
+    const wrapped = el.sub(offset, el.mul(loopLen, el.floor(el.div(offset, loopLen))));
+    position = el.add(loopInNode, wrapped);
+  }
 
   const leftRaw = el.table({ key: `${s.id}_tblL`, path: pathL }, position);
   const rightRaw = el.table({ key: `${s.id}_tblR`, path: pathR }, position);

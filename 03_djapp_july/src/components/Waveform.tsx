@@ -17,12 +17,21 @@ interface Props {
   peaks: TrackPeaks | null;
   position: number; // normalized 0..1
   onSeek: (norm: number) => void;
+  cueNorm?: number | null;
+  loopIn?: number | null;
+  loopOut?: number | null;
+  loopActive?: boolean;
 }
 
 const CACHE_HEIGHT = 256; // offscreen bitmap height; scaled to the canvas at blit time
 const MIN_WINDOW = 0.02; // closest zoom: 2% of the track visible
 
-export default function Waveform({ peaks, position, onSeek }: Props) {
+/** Convert a normalized track position to a canvas CSS-pixel x coordinate. */
+function normToCanvasX(norm: number, total: number, start: number, win: number, cssW: number): number {
+  return ((norm * total - start) / win) * cssW;
+}
+
+export default function Waveform({ peaks, position, onSeek, cueNorm, loopIn, loopOut, loopActive }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cacheRef = useRef<HTMLCanvasElement | null>(null);
   const [windowFrac, setWindowFrac] = useState(1); // fraction of track visible (1 = all)
@@ -116,14 +125,40 @@ export default function Waveform({ peaks, position, onSeek }: Props) {
     ctx.drawImage(cache, start, 0, win, cache.height, 0, 0, cssW, cssH);
 
     // Playhead at its true position within the visible window.
-    const playX = ((position * total - start) / win) * cssW;
+    const playX = normToCanvasX(position, total, start, win, cssW);
     ctx.strokeStyle = '#ff6b6b';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(playX, 0);
     ctx.lineTo(playX, cssH);
     ctx.stroke();
-  }, [position, windowFor]);
+
+    // Loop region fill (teal) — drawn before the IN/OUT lines so lines sit on top.
+    if (loopActive && loopIn != null && loopOut != null) {
+      const x1 = normToCanvasX(loopIn, total, start, win, cssW);
+      const x2 = normToCanvasX(loopOut, total, start, win, cssW);
+      ctx.fillStyle = 'rgba(76, 194, 255, 0.15)';
+      ctx.fillRect(x1, 0, x2 - x1, cssH);
+    }
+
+    // Marker draw helper — vertical line + label.
+    const drawMarker = (norm: number, color: string, label: string) => {
+      const x = normToCanvasX(norm, total, start, win, cssW);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, cssH);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.font = 'bold 10px system-ui, sans-serif';
+      ctx.fillText(label, x + 3, 12);
+    };
+
+    if (cueNorm != null) drawMarker(cueNorm, '#4caf50', 'CUE');
+    if (loopIn != null) drawMarker(loopIn, '#ffc107', 'IN');
+    if (loopOut != null) drawMarker(loopOut, '#ffc107', 'OUT');
+  }, [position, windowFor, cueNorm, loopIn, loopOut, loopActive]);
 
   useEffect(() => {
     draw();

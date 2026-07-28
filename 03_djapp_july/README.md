@@ -39,7 +39,7 @@ For more information, see [Spec-driven Development with IBM Bob](https://heidlof
 
 Complete the prerequisite tasks of [Get started with IBM Bob](get-started-with-ibm-bob.md)
 
-***
+---
 
 ## Contents
 
@@ -52,7 +52,7 @@ Complete the prerequisite tasks of [Get started with IBM Bob](get-started-with-i
 - [Summary](#summary)
 - [More resources](#additional-resources)
 
-***
+---
 
 <a name="task01"></a>
 
@@ -69,13 +69,13 @@ The `03_djapp_july` is a pre-built starter project that includes a basic DJ web 
    cd 03_djapp_july
    ```
 
-2. **Important:** In IBM Bob, click **File > Open Folder**, then open the `03_djapp_july` folder that you just cloned to make sure that all file paths in subsequent prompts work correctly. Note that the GitHub repository contains multiple folders and labs, however, this lab is specific to the `03_djapp_july` folder.
+3. **Important:** In IBM Bob, click **File > Open Folder**, then open the `03_djapp_july` folder that you just cloned to make sure that all file paths in subsequent prompts work correctly. Note that the GitHub repository contains multiple folders and labs, however, this lab is specific to the `03_djapp_july` folder.
 
-3. Review the project structure.
+4. Review the project structure.
 
 [Back to the top](#top)
 
-***
+---
 
 <a name="task02"></a>
 
@@ -89,12 +89,12 @@ Follow these steps to use Bob's Ask mode to explore the existing code base:
 
 1. Copy and paste the following prompt:
 
-    ```
-    Explore the codebase for this application.
-    What does the app do? Based on the spec, which phases have already been implemented in the application? 
-    What needs to be done next?
-    Please point out any areas that need particular attention?
-    ```
+   ```
+   Explore the codebase for this application.
+   What does the app do? Based on the spec, which phases have already been implemented in the application?
+   What needs to be done next?
+   Please point out any areas that need particular attention?
+   ```
 
 1. To confirm permission to read the files, click **Approve** when prompted by Bob.
 
@@ -104,7 +104,7 @@ Follow these steps to use Bob's Ask mode to explore the existing code base:
 
 [Back to the top](#top)
 
-***
+---
 
 <a name="task03"></a>
 
@@ -118,12 +118,12 @@ Follow these steps to use Bob's Plan mode to create an implementation plan:
 
 1. Copy and paste the following prompt:
 
-    ```
-    Read the files in this folder.
-    Then read the spec.md file to create a implementation plan for phase 4.
-    The app is currently in the phase 3 stage.
-    The implementation plan should add the phase 4 features to the existing phase 3 app.
-    ```
+   ```
+   Read the files in this folder.
+   Then read the spec.md file to create a implementation plan for phase 4.
+   The app is currently in the phase 3 stage.
+   The implementation plan should add the phase 4 features to the existing phase 3 app.
+   ```
 
 1. To confirm permission to read the files, click **Approve** when prompted by Bob.
 
@@ -134,20 +134,18 @@ Follow these steps to use Bob's Plan mode to create an implementation plan:
    - Cue point
    - Loop functionality
    - Visual markers
-   
 1. Copy and paste the following prompt:
 
-    ```
-    Create a high-level overview first, then detailed breakdowns for each feature (tempo, loops, cue, markers).
-    Save the plan as implementation-plan.md in markdown format.
-    ```
-    
-1. Review the ToDo list, and then click **Approve** when prompted by Bob.
+   ```
+   Create a high-level overview first, then detailed breakdowns for each feature (tempo, loops, cue, markers).
+   Save the plan as implementation-plan.md in markdown format.
+   ```
 
+1. Review the ToDo list, and then click **Approve** when prompted by Bob.
 
 [Back to the top](#top)
 
-***
+---
 
 <a name="task04"></a>
 
@@ -161,9 +159,10 @@ Follow these steps to explore the initial DJ web application:
 
 1. Copy and paste the following prompt:
 
-    ```
-    Start the app
-    ```
+   ```
+   Start the app
+   ```
+
 1. To confirm permission to read the files and run the commands, click **Approve** and **Run** when prompted by Bob.
 
 1. When the server starts, click **Proceed While Running** to see the response, which includes the URL to launch the app:
@@ -184,7 +183,7 @@ The following image shows the initial application.
 
 [Back to the top](#top)
 
-***
+---
 
 <a name="task05"></a>
 
@@ -198,17 +197,17 @@ Follow these steps to implement each of the features in Phase 4:
 
 1. Copy and paste the following prompt:
 
-    ```
-    Implement the tempo control feature in the phase 4 implementation plan
-    ```
+   ```
+   Implement the tempo control feature in the phase 4 implementation plan
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted by Bob to confirm permission to read, edit, and create files, approve the proposed ToDo list, and confirm permission to save files.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Use the music in the music folder to test the implementation of this feature
-    ```
+   ```
+   Use the music in the music folder to test the implementation of this feature
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted.
 
@@ -224,17 +223,17 @@ The following image shows the tempo control feature implemented.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Implement the cue point feature in the phase 4 implementation plan
-    ```
+   ```
+   Implement the cue point feature in the phase 4 implementation plan
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted by Bob to confirm permission to read, edit, and create files, approve the proposed ToDo list, and confirm permission to save files.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Use the music in the music folder to test the implementation of this feature
-    ```
+   ```
+   Use the music in the music folder to test the implementation of this feature
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted.
 
@@ -250,17 +249,17 @@ The following image shows the cue point feature implemented.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Implement the loop functionality feature in the phase 4 implementation plan
-    ```
+   ```
+   Implement the loop functionality feature in the phase 4 implementation plan
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted by Bob to confirm permission to read, edit, and create files, approve the proposed ToDo list, and confirm permission to save files.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Use the music in the music folder to test the implementation of this feature
-    ```
+   ```
+   Use the music in the music folder to test the implementation of this feature
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted.
 
@@ -276,17 +275,17 @@ The following image shows the loop functionality feature implemented.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Implement the visual markers feature in the phase 4 implementation plan
-    ```
+   ```
+   Implement the visual markers feature in the phase 4 implementation plan
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted by Bob to confirm permission to read, edit, and create files, approve the proposed ToDo list, and confirm permission to save files.
 
 1. Copy and paste the following prompt:
 
-    ```
-    Use the music in the music folder to test the implementation of this feature
-    ```
+   ```
+   Use the music in the music folder to test the implementation of this feature
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted.
 
@@ -298,7 +297,7 @@ The following image shows the visual markers feature implementation.
 
 [Back to the top](#top)
 
-***
+---
 
 <a name="task06"></a>
 
@@ -312,9 +311,9 @@ Follow these steps to use the grill-me skill in Bob's Advanced mode to revisit t
 
 1. Copy and paste the following prompt:
 
-    ```
-    I'd like you to grill me about this project plan.
-    ```
+   ```
+   I'd like you to grill me about this project plan.
+   ```
 
 1. Click **Approve**, **Save**, and **Run** when prompted by Bob to confirm permission to read, edit, and create files, approve the proposed ToDo list, and confirm permission to save files.
 
@@ -328,7 +327,7 @@ The following image shows an example of the results of the grilling session.
 
 [Back to the top](#top)
 
-***
+---
 
 <a name="summary"></a>
 
@@ -336,16 +335,16 @@ The following image shows an example of the results of the grilling session.
 
 In this lab, you started with a basic DeckFlow web application, a two-deck DJ mixer built on Web Audio and Elementary Audio (running as WASM in an AudioWorklet). You used IBM Bob to add four new features to the application based on a specification document.
 
-
 ### What you learned
 
 Now that you completed this lab, you should be able to:
+
 - Create a comprehensive planning document.
 - Implement more features based on a specification document.
 - Test the new features.
 - Explore new features and potential pitfalls in the implementation plan.
 
-***
+---
 
 <a name="additional-resources"></a>
 

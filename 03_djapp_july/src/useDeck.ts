@@ -25,7 +25,12 @@ type Action =
   | { type: 'END' }
   | { type: 'SET_VOLUME'; value: number }
   | { type: 'SET_EQ'; band: EqBand; value: number }
-  | { type: 'SET_FILTER'; value: number };
+  | { type: 'SET_FILTER'; value: number }
+  | { type: 'SET_TEMPO'; value: number }
+  | { type: 'SET_CUE'; norm: number }
+  | { type: 'SET_LOOP_IN'; norm: number }
+  | { type: 'SET_LOOP_OUT'; norm: number }
+  | { type: 'TOGGLE_LOOP'; currentPosition: number };
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -33,7 +38,7 @@ function reducer(s: DeckState, a: Action): DeckState {
   switch (a.type) {
     case 'LOAD':
       // New track: stop, rewind, and bump seekGen so the transport accumulator resets.
-      return { ...s, track: a.track, playing: false, baseNorm: 0, seekGen: s.seekGen + 1, tempo: 1 };
+      return { ...s, track: a.track, playing: false, baseNorm: 0, seekGen: s.seekGen + 1, tempo: 1, cueNorm: null, loopIn: null, loopOut: null, loopActive: false };
     case 'PLAY':
       return s.track ? { ...s, playing: true } : s;
     case 'PAUSE':
@@ -49,6 +54,25 @@ function reducer(s: DeckState, a: Action): DeckState {
       return { ...s, [a.band]: a.value };
     case 'SET_FILTER':
       return { ...s, filterCutoff: Math.max(-1, Math.min(1, a.value)) };
+    case 'SET_TEMPO':
+      return { ...s, tempo: Math.max(0.5, Math.min(2.0, a.value)) };
+    case 'SET_CUE':
+      return { ...s, cueNorm: a.norm };
+    case 'SET_LOOP_IN':
+      return { ...s, loopIn: a.norm };
+    case 'SET_LOOP_OUT':
+      // Only activate loop if loopOut is strictly after loopIn.
+      if (s.loopIn != null && a.norm > s.loopIn) {
+        return { ...s, loopOut: a.norm, loopActive: true };
+      }
+      return { ...s, loopOut: a.norm };
+    case 'TOGGLE_LOOP':
+      if (s.loopActive && s.playing) {
+        // Exiting loop while playing: re-base transport at the current position so
+        // audio continues from the playhead rather than jumping.
+        return { ...s, loopActive: false, baseNorm: a.currentPosition, seekGen: s.seekGen + 1 };
+      }
+      return { ...s, loopActive: !s.loopActive };
     default:
       return s;
   }
@@ -64,6 +88,12 @@ export interface UseDeck {
   setVolume: (value: number) => void;
   setEq: (band: EqBand, value: number) => void;
   setFilter: (value: number) => void;
+  setTempo: (value: number) => void;
+  setCue: () => void;
+  goCue: () => void;
+  setLoopIn: () => void;
+  setLoopOut: () => void;
+  toggleLoop: () => void;
 }
 
 export function useDeck(id: string, audioReady: boolean): UseDeck {
@@ -74,6 +104,14 @@ export function useDeck(id: string, audioReady: boolean): UseDeck {
   // Ref so the snapshot handler reads current `playing` without re-subscribing.
   const playingRef = useRef(state.playing);
   playingRef.current = state.playing;
+
+  // Ref so callbacks (cue, loop) can read current state without re-subscribing.
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  // Ref for the live position so cue/loop callbacks can capture it without re-subscribing.
+  const positionRef = useRef(position);
+  positionRef.current = position;
 
   // Route this deck's analysis events (playhead + meter) into local state.
   useEffect(() => {
@@ -127,6 +165,28 @@ export function useDeck(id: string, audioReady: boolean): UseDeck {
   const setVolume = useCallback((value: number) => dispatch({ type: 'SET_VOLUME', value }), []);
   const setEq = useCallback((band: EqBand, value: number) => dispatch({ type: 'SET_EQ', band, value }), []);
   const setFilter = useCallback((value: number) => dispatch({ type: 'SET_FILTER', value }), []);
+  const setTempo = useCallback((value: number) => dispatch({ type: 'SET_TEMPO', value }), []);
 
-  return { state, position, level, load, togglePlay, seek, setVolume, setEq, setFilter };
+  const setCue = useCallback(() => {
+    dispatch({ type: 'SET_CUE', norm: positionRef.current });
+  }, []);
+
+  const goCue = useCallback(() => {
+    const cueNorm = stateRef.current.cueNorm;
+    if (cueNorm !== null) seek(cueNorm);
+  }, [seek]);
+
+  const setLoopIn = useCallback(() => {
+    dispatch({ type: 'SET_LOOP_IN', norm: positionRef.current });
+  }, []);
+
+  const setLoopOut = useCallback(() => {
+    dispatch({ type: 'SET_LOOP_OUT', norm: positionRef.current });
+  }, []);
+
+  const toggleLoop = useCallback(() => {
+    dispatch({ type: 'TOGGLE_LOOP', currentPosition: positionRef.current });
+  }, []);
+
+  return { state, position, level, load, togglePlay, seek, setVolume, setEq, setFilter, setTempo, setCue, goCue, setLoopIn, setLoopOut, toggleLoop };
 }

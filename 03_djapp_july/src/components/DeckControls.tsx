@@ -6,6 +6,7 @@ import Knob from './Knob';
 import Fader from './Fader';
 
 const dB = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(0)}`;
+const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 function filterLabel(v: number): string {
   if (Math.abs(v) < 0.02) return 'OFF';
@@ -29,6 +30,15 @@ export default function DeckControls({ deck }: { deck: UseDeck }) {
         max={1}
         onChange={deck.setFilter}
         format={filterLabel}
+      />
+      <Knob
+        label="TEMPO"
+        value={state.tempo}
+        min={0.5}
+        max={2.0}
+        defaultValue={1.0}
+        onChange={deck.setTempo}
+        format={pct}
       />
       <Fader value={state.volume} level={level} onChange={deck.setVolume} />
     </div>

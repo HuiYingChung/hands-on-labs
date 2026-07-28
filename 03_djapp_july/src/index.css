@@ -328,3 +328,61 @@ code {
   font-size: 0.85rem;
   white-space: pre-wrap;
 }
+
+/* Cue row */
+.cue-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.btn.cue-set {
+  background: #4caf50;
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn.cue-go {
+  background: #2b303d;
+  color: var(--text);
+  border: 1px solid #3d4455;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn.cue-go:disabled {
+  opacity: 0.4;
+}
+
+/* Loop row */
+.loop-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.btn.loop-in,
+.btn.loop-out {
+  background: #2b303d;
+  color: var(--text);
+  border: 1px solid #3d4455;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn.loop-on {
+  background: #2b303d;
+  color: var(--text);
+  border: 1px solid #3d4455;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn.loop-on.active {
+  background: #4cc2ff;
+  color: #0a0c10;
+  border-color: #4cc2ff;
+}
